@@ -24,7 +24,7 @@ impl Player{
             println!("Fail! The target is already down!");
             true
         }else if self.country.get_name()==name{
-            println!("Fail! You cannot invade yourself!");
+            println!("Even your sick desires need boundaries.");
             true
         }else{
             if self.country.get_army_size()>target.get_army_size(){

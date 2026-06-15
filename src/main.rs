@@ -74,7 +74,7 @@ fn main() {
             let target_c: &mut Country = map.get_country_by_index(target_idx);
             
             if !player.conquer_nation(target_c,&target_name){
-                println!("Game Over!");
+                println!("Game over!");
                 break;
             }else {
                 let mut countries = map.get_countries().clone();
