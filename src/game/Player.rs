@@ -2,6 +2,7 @@ use super::Country::Country;
 
 pub struct Player{
     country: Country,
+
 }
 impl Player{
     pub fn new(country:Country)->Self{
@@ -15,21 +16,20 @@ impl Player{
         println!("Population: {}", self.country.get_population());
         println!("Army size: {}", self.country.get_army_size());
     }
-    pub fn get_country(&self)->&Country{
-        &self.country
+    pub fn get_country(&mut self)->&mut Country{
+        &mut self.country
     }//The `get_country` function returns a reference to the country selected by the player.
-    pub fn conquer_nation(&mut self,target:&Country,name:&str){
-        let mut target = target.clone();
+    pub fn conquer_nation(&mut self,target:&mut Country,name:&str){
         if *target.get_is_conquered(){
             println!("Fail! The target is already down!");
-        }else if self.country==target{
+        }else if self.country.get_name()==name{
             println!("Fail! You cannot invade yourself!");
         }else{
             if self.country.get_army_size()>target.get_army_size(){
-                let _= &self.country.set_conquered_nations(target.clone());
+                self.country.set_conquered_nations(name.to_string());
                 target.set_is_conquered(true);
-                let _= &self.country.set_population(*target.get_population());
-                let _= &self.country.set_army_size(*target.get_army_size());
+                self.country.set_population(*target.get_population());
+                self.country.set_army_size(*target.get_army_size());
                 println!("You have conquered {}",name);
             }else{
                 println!("You have lost your war against {}. You have been conquered.",name);

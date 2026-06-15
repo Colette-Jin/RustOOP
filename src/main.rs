@@ -1,7 +1,9 @@
 pub mod game;
 use game::Player::Player;
 use game::GameMap::GameMap;
+use game::Country::Country;
 use std::io;
+
 
 fn main() {
     let mut map = GameMap::new();
@@ -66,20 +68,30 @@ fn main() {
                 .read_line(&mut idx)
                 .expect("Error reading input");
             let idx:usize = idx.trim().parse().expect("Error parsing to usize!");
-            let target = map.get_country_by_index(idx-1);
-            player.conquer_nation(target,target.get_name());
+            let target_idx = idx-1;
+            let target_c: &mut Country = map.get_country_by_index(target_idx);
+            let target_name = target_c.get_name().to_string();
+            player.conquer_nation(target_c,&target_name);
+            
         }else if spy==3{
             player.get_country().add_army();
+            let mut countries = map.get_countries().clone();
+            for c in &mut countries{
+                if c.get_name()==player.get_country().get_name(){
+                    *c = player.get_country().clone();
+                }
+            }
+            map.set_countries(countries);
         }else if spy==0{
             break;
         }else{
             println!("Invalid game input. Try again.");
         }
 
-
+        let player_name = player.get_country().get_name();
         let all_conquered = map.get_countries()
         .iter()
-        .filter(|c| *c != player.get_country())
+        .filter(|c| c.get_name() != player_name)
         .all(|c| *c.get_is_conquered());
     
         if all_conquered {
@@ -87,6 +99,7 @@ fn main() {
             break;
         }
         map.other_countries_turn(player.get_country());
+        
     }
     
 }

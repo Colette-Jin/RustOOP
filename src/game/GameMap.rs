@@ -27,8 +27,8 @@ impl GameMap{
     }//lists all countries and their indices:
     // "1) Finland" etc.
 
-    pub fn get_country_by_index(&self,idx:usize)->&Country{
-        &self.countries[idx]
+    pub fn get_country_by_index(&mut self,idx:usize)->&mut Country{
+        &mut self.countries[idx]
     }//the given country in the GameMap attribute's countries
     pub fn get_countries(&self)-> &Vec<Country> {
         &self.countries
