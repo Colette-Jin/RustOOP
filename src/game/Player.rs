@@ -19,11 +19,13 @@ impl Player{
     pub fn get_country(&mut self)->&mut Country{
         &mut self.country
     }//The `get_country` function returns a reference to the country selected by the player.
-    pub fn conquer_nation(&mut self,target:&mut Country,name:&str){
+    pub fn conquer_nation(&mut self,target:&mut Country,name:&str)->bool{
         if *target.get_is_conquered(){
             println!("Fail! The target is already down!");
+            true
         }else if self.country.get_name()==name{
             println!("Fail! You cannot invade yourself!");
+            true
         }else{
             if self.country.get_army_size()>target.get_army_size(){
                 self.country.set_conquered_nations(name.to_string());
@@ -31,8 +33,10 @@ impl Player{
                 self.country.set_population(*target.get_population());
                 self.country.set_army_size(*target.get_army_size());
                 println!("You have conquered {}",name);
+                true
             }else{
                 println!("You have lost your war against {}. You have been conquered.",name);
+                false
             }
         }
     }//Check if the land is already conquered. 

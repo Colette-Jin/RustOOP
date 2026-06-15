@@ -71,7 +71,12 @@ fn main() {
             let target_idx = idx-1;
             let target_c: &mut Country = map.get_country_by_index(target_idx);
             let target_name = target_c.get_name().to_string();
-            player.conquer_nation(target_c,&target_name);
+            if !player.conquer_nation(target_c,&target_name){
+                println!("Game Over!");
+                break;
+            }else {
+                continue;
+            }
             
         }else if spy==3{
             player.get_country().add_army();
