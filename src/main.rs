@@ -1,3 +1,4 @@
+#![allow(non_snake_case)]
 pub mod game;
 use game::Player::Player;
 use game::GameMap::GameMap;
@@ -69,13 +70,20 @@ fn main() {
                 .expect("Error reading input");
             let idx:usize = idx.trim().parse().expect("Error parsing to usize!");
             let target_idx = idx-1;
+            let target_name = map.get_countries()[target_idx].get_name().to_string();
             let target_c: &mut Country = map.get_country_by_index(target_idx);
-            let target_name = target_c.get_name().to_string();
+            
             if !player.conquer_nation(target_c,&target_name){
                 println!("Game Over!");
                 break;
             }else {
-                continue;
+                let mut countries = map.get_countries().clone();
+                for c in &mut countries {
+                    if c.get_name() == player.get_country().get_name() {
+                        *c = player.get_country().clone();
+                    }
+                }
+                map.set_countries(countries);
             }
             
         }else if spy==3{

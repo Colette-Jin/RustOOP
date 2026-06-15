@@ -37,8 +37,9 @@ impl GameMap{
         self.countries = countries;
     }
     pub fn other_countries_turn(&mut self, player_country: &Country) {
+        let player_name = player_country.get_name();
         for country in &mut self.countries {
-            if !*country.get_is_conquered() && country != player_country {
+            if !*country.get_is_conquered() && country.get_name() != player_name {
                 country.add_army();
             }
         }
